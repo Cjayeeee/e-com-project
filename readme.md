@@ -1,8 +1,6 @@
-# CjayeTech — E-Commerce Fullstack
+# CjayeTech - E-Commerce Project
 
-A React storefront with product browsing, authentication, a per-user cart, and admin product management — backed by a `json-server` mock REST API.
-
-The UI follows a Vercel-inspired design language (near-white canvas, ink-black type, a single mesh-gradient hero accent), documented in `frontend/DESIGN.md`.
+A React storefront with product browsing, authentication, a per-user cart, and admin product management backed by a `json-server` mock REST API.
 
 ## Tech stack
 
@@ -56,7 +54,7 @@ Runs on **http://localhost:3000** with two collections:
 - `GET/POST/PATCH/DELETE /products`
 - `GET/POST/PATCH/DELETE /users`
 
-The frontend expects this exact port — it is hardcoded in `frontend/src/api/config.jsx`.
+The frontend expects this exact port : It is hardcoded in `frontend/src/api/config.jsx`.
 
 ### 2. Start the frontend
 
