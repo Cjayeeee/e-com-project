@@ -79,27 +79,17 @@ Vite serves the app on **http://localhost:5173**.
 
 ## Features
 
-**Catalogue** — Products load six at a time via infinite scroll (`useInfinite`), with skeleton placeholders while fetching. Product cards and route components are code-split with `React.lazy` + `Suspense`.
+**Catalogue** - Products load six at a time via infinite scroll (`useInfinite`), with skeleton placeholders while fetching. Product cards and route components are code-split with `React.lazy` + `Suspense`.
 
-**Authentication** — Sign up creates a user record; sign in matches email and password against `/users` and stores the result in `localStorage`. `App.jsx` restores that session on every mount. `Auth` and `Unauth` route wrappers redirect based on login state.
+**Authentication** - Sign up creates a user record; sign in matches email and password against `/users` and stores the result in `localStorage`. `App.jsx` restores that session on every mount. `Auth` and `Unauth` route wrappers redirect based on login state.
 
-**Cart** — The cart lives on the user record, so quantity changes are `PATCH`es to `/users/:id`. Totals are computed client-side from locale-formatted price strings.
+**Cart** - The cart lives on the user record, so quantity changes are `PATCH`es to `/users/:id`. Totals are computed client-side from locale-formatted price strings.
 
-**Admin** — Users with `isAdmin: true` see a *Create Product* link and can create, update, and delete catalogue items.
+**Admin** - Users with `isAdmin: true` see a *Create Product* link and can create, update, and delete catalogue items.
 
-**Account** — Update profile details, log out, or delete the account from Settings.
+**Account** - Update profile details, log out, or delete the account from Settings.
 
-## Seed data
 
-`backend/db.json` ships with 9 products and 2 users. The pre-seeded admin account:
-
-| Field | Value |
-| --- | --- |
-| Email | `jayanttbnc@gmail.com` |
-| Password | `Jayant@2002` |
-| Admin | yes |
-
-Delete or edit these entries before using the project anywhere real.
 
 ## Data shapes
 
@@ -113,7 +103,7 @@ Delete or edit these entries before using the project anywhere real.
   "isAdmin": false, "cart": [{ "product": { /* product */ }, "quantity": 1 }] }
 ```
 
-Prices are stored as locale-formatted strings, not numbers — the cart strips separators before summing.
+Prices are stored as locale-formatted strings, not numbers the cart strips separators before summing.
 
 ## Known limitations
 
