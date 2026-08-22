@@ -110,7 +110,7 @@ Prices are stored as locale-formatted strings, not numbers the cart strips separ
 This is a learning/demo project, not a production storefront:
 
 - Passwords are stored and compared in plain text, and credentials are sent as query parameters.
-- There is no real session or token — auth state is just a `localStorage` copy of the user record, and admin rights are enforced only in the UI.
+- There is no real session or token auth state is just a `localStorage` copy of the user record, and admin rights are enforced only in the UI.
 - `json-server` is a mock API; anyone who can reach it can read and write all data.
 - The API base URL is hardcoded rather than read from an environment variable.
 
