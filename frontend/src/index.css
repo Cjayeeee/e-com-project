@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — Vercel-inspired design language (see DESIGN.md)
+   Stark ink-on-near-white system, one mesh gradient as the whole decorative
+   layer, geometric sans for narrative + mono for the technical layer.
+   ========================================================================== */
+
+@theme {
+    /* ---- Color: brand & ink -------------------------------------------- */
+    --color-ink: #171717;
+    --color-body: #4d4d4d;
+    --color-mute: #888888;
+    --color-on-primary: #ffffff;
+
+    /* ---- Color: surfaces ----------------------------------------------- */
+    --color-canvas: #ffffff;
+    --color-canvas-soft: #fafafa;
+    --color-canvas-soft-2: #f5f5f5;
+    --color-hairline: #ebebeb;
+    --color-hairline-strong: #a1a1a1;
+
+    /* ---- Color: semantic ------------------------------------------------ */
+    --color-link: #0070f3;
+    --color-link-deep: #0761d1;
+    --color-link-bg-soft: #d3e5ff;
+    --color-error: #ee0000;
+    --color-error-soft: #f7d4d6;
+    --color-error-deep: #c50000;
+    --color-warning: #f5a623;
+    --color-warning-soft: #ffefcf;
+    --color-warning-deep: #ab570a;
+    --color-violet: #7928ca;
+    --color-cyan: #50e3c2;
+    --color-highlight-pink: #ff0080;
+
+    /* ---- Typography ----------------------------------------------------- */
+    --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        monospace;
+
+    --text-display-xl: 48px;
+    --text-display-xl--line-height: 48px;
+    --text-display-xl--letter-spacing: -2.4px;
+    --text-display-xl--font-weight: 600;
+
+    --text-display-lg: 32px;
+    --text-display-lg--line-height: 40px;
+    --text-display-lg--letter-spacing: -1.28px;
+    --text-display-lg--font-weight: 600;
+
+    --text-display-md: 24px;
+    --text-display-md--line-height: 32px;
+    --text-display-md--letter-spacing: -0.96px;
+    --text-display-md--font-weight: 600;
+
+    --text-display-sm: 20px;
+    --text-display-sm--line-height: 28px;
+    --text-display-sm--letter-spacing: -0.6px;
+    --text-display-sm--font-weight: 600;
+
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 28px;
+
+    --text-body-md: 16px;
+    --text-body-md--line-height: 24px;
+
+    --text-body-sm: 14px;
+    --text-body-sm--line-height: 20px;
+    --text-body-sm--letter-spacing: -0.28px;
+
+    --text-caption: 12px;
+    --text-caption--line-height: 16px;
+
+    --text-code: 13px;
+    --text-code--line-height: 20px;
+
+    /* ---- Radius (spec scale) -------------------------------------------- */
+    --radius-xs: 4px;
+    --radius-sm: 6px; /* base in-app UI radius */
+    --radius-md: 8px; /* marketing / card radius */
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    /* ---- Elevation: stacked shadows + inset hairline ring ---------------- */
+    --shadow-l1: inset 0 0 0 1px #00000014;
+    --shadow-l2: 0px 1px 1px #00000005, 0px 2px 2px #0000000a,
+        inset 0 0 0 1px #00000014;
+    --shadow-l3: 0px 2px 2px #0000000a, 0px 8px 8px -8px #0000000a,
+        inset 0 0 0 1px #00000014;
+    --shadow-l4: 0px 2px 2px #0000000a, 0px 8px 16px -4px #0000000a,
+        inset 0 0 0 1px #00000014;
+    --shadow-l5: 0px 1px 1px #00000005, 0px 8px 16px -4px #0000000a,
+        0px 24px 32px -8px #0000000f, inset 0 0 0 1px #00000014;
+
+    /* ---- Layout --------------------------------------------------------- */
+    --container-page: 1400px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-canvas-soft);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 24px;
+        font-feature-settings: "ss01", "ss02";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: #171717;
+        color: #f2f2f2;
+    }
+
+    /* Display type never goes past weight 600, always negative tracking. */
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+@layer components {
+    /* ---- Surface / card chrome ------------------------------------------ */
+    .v-card {
+        background-color: var(--color-canvas);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-l2);
+    }
+
+    .v-card-lg {
+        background-color: var(--color-canvas);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-l4);
+    }
+
+    .v-card-soft {
+        background-color: var(--color-canvas-soft);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-l1);
+    }
+
+    /* ---- Buttons — in-app 6px scale ------------------------------------- */
+    .v-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease,
+            box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .v-btn-sm {
+        height: 32px;
+        padding: 0 10px;
+    }
+
+    .v-btn-lg {
+        height: 48px;
+        padding: 0 20px;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .v-btn-primary {
+        background-color: var(--color-ink);
+        color: var(--color-on-primary);
+    }
+
+    .v-btn-primary:hover {
+        background-color: #383838;
+    }
+
+    .v-btn-secondary {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-hairline);
+    }
+
+    .v-btn-secondary:hover {
+        background-color: var(--color-canvas-soft-2);
+        box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    }
+
+    .v-btn-danger {
+        background-color: var(--color-error);
+        color: var(--color-on-primary);
+    }
+
+    .v-btn-danger:hover {
+        background-color: var(--color-error-deep);
+    }
+
+    .v-btn-ghost-danger {
+        background-color: var(--color-canvas);
+        color: var(--color-error-deep);
+        box-shadow: inset 0 0 0 1px var(--color-error-soft);
+    }
+
+    .v-btn-ghost-danger:hover {
+        background-color: var(--color-error-soft);
+    }
+
+    /* Circular icon button — quantity steppers, etc. */
+    .v-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 9999px;
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-hairline);
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .v-icon-btn:hover {
+        background-color: var(--color-canvas-soft-2);
+        box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    }
+
+    /* ---- Forms ----------------------------------------------------------- */
+    .v-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: -0.28px;
+        color: var(--color-ink);
+    }
+
+    .v-input {
+        display: block;
+        width: 100%;
+        height: 40px;
+        padding: 0 12px;
+        border-radius: var(--radius-sm);
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        box-shadow: inset 0 0 0 1px var(--color-hairline);
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.28px;
+        outline: none;
+        transition: box-shadow 0.15s ease;
+    }
+
+    textarea.v-input {
+        height: auto;
+        min-height: 112px;
+        padding: 10px 12px;
+        resize: vertical;
+    }
+
+    .v-input::placeholder {
+        color: var(--color-mute);
+    }
+
+    .v-input:hover {
+        box-shadow: inset 0 0 0 1px var(--color-hairline-strong);
+    }
+
+    .v-input:focus {
+        box-shadow: inset 0 0 0 1px var(--color-ink);
+    }
+
+    /* ---- Nav ------------------------------------------------------------- */
+    .v-nav-link {
+        display: inline-flex;
+        align-items: center;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 9999px;
+        font-size: 14px;
+        line-height: 20px;
+        letter-spacing: -0.28px;
+        color: var(--color-body);
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .v-nav-link:hover {
+        background-color: var(--color-canvas-soft-2);
+        color: var(--color-ink);
+    }
+
+    .v-nav-link-active {
+        background-color: var(--color-canvas-soft-2);
+        color: var(--color-ink);
+        font-weight: 500;
+    }
+
+    /* ---- Small pieces ----------------------------------------------------- */
+    .v-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--color-mute);
+    }
+
+    .v-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 9999px;
+        background-color: var(--color-canvas-soft);
+        box-shadow: inset 0 0 0 1px var(--color-hairline);
+        font-size: 12px;
+        line-height: 16px;
+        color: var(--color-body);
+        white-space: nowrap;
+    }
+
+    .v-link {
+        color: var(--color-link);
+        text-decoration: none;
+    }
+
+    .v-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Clamp helpers — presentational truncation only */
+    .v-clamp-1,
+    .v-clamp-2,
+    .v-clamp-3 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .v-clamp-1 {
+        -webkit-line-clamp: 1;
+        line-clamp: 1;
+    }
+    .v-clamp-2 {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+    .v-clamp-3 {
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+
+    /* ---- The mesh gradient: the entire decorative system ------------------ */
+    .v-mesh {
+        background-image: radial-gradient(
+                42% 62% at 12% 10%,
+                #007cf099 0%,
+                #007cf000 70%
+            ),
+            radial-gradient(38% 58% at 33% 0%, #00dfd88c 0%, #00dfd800 70%),
+            radial-gradient(44% 66% at 58% 6%, #7928ca80 0%, #7928ca00 72%),
+            radial-gradient(40% 60% at 79% 0%, #ff008080 0%, #ff008000 70%),
+            radial-gradient(46% 64% at 97% 14%, #f9cb2880 0%, #f9cb2800 72%);
+        filter: blur(28px);
+    }
+
+    /* ---- Skeleton --------------------------------------------------------- */
+    .v-skeleton {
+        background-color: var(--color-canvas-soft-2);
+        background-image: linear-gradient(
+            90deg,
+            #f5f5f500 0%,
+            #ffffffcc 50%,
+            #f5f5f500 100%
+        );
+        background-size: 200% 100%;
+        background-repeat: no-repeat;
+        animation: v-shimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes v-shimmer {
+        0% {
+            background-position: -120% 0;
+        }
+        100% {
+            background-position: 220% 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .v-skeleton {
+            animation: none;
+        }
+    }
+}
