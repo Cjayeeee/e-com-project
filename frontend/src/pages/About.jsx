@@ -13,7 +13,6 @@ const About = () => {
                        Shopline is a modern e-commerce frontend designed to provide a clean, responsive, and user-friendly shopping experience for browsing and managing products.
                     </h1>
 
-                    <h2 className="mt-9 text-3xl">Features</h2>
                     <p className="mt-5 text-body-lg text-body">
                         
                     </p>
