@@ -1,4 +1,4 @@
-# CjayeTech - E-Commerce Project
+# Shopline - E-Commerce Project
 
 A React storefront with product browsing, authentication, a per-user cart, and admin product management backed by a `json-server` mock REST API.
 

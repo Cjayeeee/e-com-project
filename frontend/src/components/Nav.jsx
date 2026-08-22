@@ -15,7 +15,7 @@ const Nav = () => {
                 <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
                     
                     <span className="text-body-md font-semibold tracking-[-0.6px] text-ink sm:text-body-lg">
-                        CjayeTech
+                        Shopline
                     </span>
                 </NavLink>
 
