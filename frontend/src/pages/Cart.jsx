@@ -1,44 +1,20 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { asyncupdateuser } from "../store/actions/userActions";
+import { asyncsetquantity } from "../store/actions/cartActions";
+import { formatPrice } from "../utils/formatPrice";
 
 const Cart = () => {
     const dispatch = useDispatch();
     const { user } = useSelector((state) => state.userReducer);
 
-    const IncreaseQuantity = (index) => {
-        const copyUser = { ...user, cart: [...user.cart] };
-        copyUser.cart[index] = {
-            ...copyUser.cart[index],
-            quantity: copyUser.cart[index].quantity + 1,
-        };
-        dispatch(asyncupdateuser(user.id, copyUser));
+    const ChangeQuantity = (item, change) => {
+        dispatch(asyncsetquantity(item.product.id, item.quantity + change));
     };
 
-    const DecreaseQuantity = (index) => {
-        const copyUser = { ...user, cart: [...user.cart] };
-
-        if (copyUser.cart[index].quantity == 1) {
-            copyUser.cart.splice(index, 1);
-        } else {
-            copyUser.cart[index] = {
-                ...copyUser.cart[index],
-                quantity: copyUser.cart[index].quantity - 1,
-            };
-        }
-        dispatch(asyncupdateuser(user.id, copyUser));
-    };
-
-    // Display-only totals derived from the cart already in state.
-    // Prices arrive as locale-formatted strings ("1,43,990"), so strip
-    // separators before adding them up.
-    const toAmount = (v) => {
-        const n = Number(String(v ?? "").replace(/[^0-9.]/g, ""));
-        return Number.isFinite(n) ? n : 0;
-    };
+    // Totals are worked out from the cart already in state.
     const itemCount = user.cart.reduce((ac, cv) => ac + cv.quantity, 0);
     const subtotal = user.cart.reduce(
-        (ac, cv) => ac + toAmount(cv.product.price) * cv.quantity,
+        (ac, cv) => ac + cv.product.price * cv.quantity,
         0
     );
 
@@ -71,11 +47,11 @@ const Cart = () => {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px] lg:items-start">
                     {/* Line items */}
                     <div className="overflow-hidden rounded-lg bg-canvas shadow-l1">
-                        {user.cart.map((ci, i) => {
+                        {user.cart.map((ci) => {
                             return (
                                 <div
                                     className="flex items-center gap-4 border-b border-hairline p-4 last:border-b-0 sm:gap-5 sm:p-5"
-                                    key={i}
+                                    key={ci.product.id}
                                 >
                                     <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-canvas-soft-2 p-2 sm:h-24 sm:w-24">
                                         <img
@@ -95,13 +71,13 @@ const Cart = () => {
                                             {ci.product.title}
                                         </h2>
                                         <h3 className="mt-1 text-body-sm tabular-nums text-body">
-                                            ₹ {ci.product.price}
+                                            ₹ {formatPrice(ci.product.price)}
                                         </h3>
                                     </div>
 
                                     <div className="flex shrink-0 items-center gap-1 rounded-sm bg-canvas-soft p-1 shadow-l1">
                                         <button
-                                            onClick={() => DecreaseQuantity(i)}
+                                            onClick={() => ChangeQuantity(ci, -1)}
                                             aria-label="Decrease quantity"
                                             className="v-icon-btn"
                                         >
@@ -111,7 +87,7 @@ const Cart = () => {
                                             {ci.quantity}
                                         </span>
                                         <button
-                                            onClick={() => IncreaseQuantity(i)}
+                                            onClick={() => ChangeQuantity(ci, 1)}
                                             aria-label="Increase quantity"
                                             className="v-icon-btn"
                                         >
@@ -152,7 +128,7 @@ const Cart = () => {
                                 Subtotal
                             </span>
                             <span className="text-display-md tabular-nums text-ink">
-                                ₹ {subtotal.toLocaleString("en-IN")}
+                                ₹ {formatPrice(subtotal)}
                             </span>
                         </div>
 

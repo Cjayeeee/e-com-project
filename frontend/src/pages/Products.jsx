@@ -61,7 +61,7 @@ const Products = () => {
                 style={{ overflow: "visible" }}
             >
                 <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {products.map((p, i) => (
+                    {products.map((p) => (
                         <Suspense key={p.id} fallback={<LoadingProduct />}>
                             <ProductTemplate p={p} />
                         </Suspense>

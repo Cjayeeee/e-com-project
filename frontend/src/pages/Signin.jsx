@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { nanoid } from "nanoid";
 import { useDispatch } from "react-redux";
 import { asyncsigninuser } from "../store/actions/userActions";
 const Signin = () => {
@@ -8,9 +7,8 @@ const Signin = () => {
     const navigate = useNavigate();
     const { register, handleSubmit } = useForm();
 
-    const SigninHandler = (user) => {
-        dispatch(asyncsigninuser(user));
-        navigate("/");
+    const SigninHandler = async (user) => {
+        if (await dispatch(asyncsigninuser(user))) navigate("/");
     };
     return (
         <div className="mx-auto w-full max-w-md py-8">

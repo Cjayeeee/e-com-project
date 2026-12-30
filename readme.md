@@ -1,119 +1,105 @@
-# Shopline - E-Commerce Project
+# Shopline - Full Stack E-Commerce App
 
-A React storefront with product browsing, authentication, a per-user cart, and admin product management backed by a `json-server` mock REST API.
+A MERN store with product browsing, user accounts, a cart for each user, and product management for admins.
 
 ## Tech stack
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | React 19, Vite 6, React Router 7 |
-| State | Redux Toolkit, React Redux |
-| Styling | Tailwind CSS 4 (`@tailwindcss/vite`), Remix Icon, Geist / Geist Mono |
-| Forms & UX | React Hook Form, React Toastify, React Infinite Scroll Component |
-| HTTP | Axios |
-| Backend | json-server 1.x (`backend/db.json`) |
+| Frontend | React 19, Vite, React Router 7, Redux Toolkit, Tailwind CSS 4, React Hook Form, Axios |
+| Backend | Node.js, Express 5, JWT, bcrypt (`bcryptjs`) |
+| Database | MongoDB with Mongoose |
+| Tests | Node test runner, Supertest, mongodb-memory-server |
 
-## Project structure
+## Features
 
-```
-ecomm-fullstack-main/
-├─ backend/
-│  ├─ db.json              # products + users (the entire database)
-│  └─ package.json
-└─ frontend/
-   ├─ index.html
-   ├─ vite.config.js
-   ├─ DESIGN.md            # design tokens & component conventions
-   └─ src/
-      ├─ main.jsx          # Provider + BrowserRouter + root render
-      ├─ App.jsx           # shell: Nav + routed main, restores session on mount
-      ├─ index.css         # Tailwind theme + v-* utility classes
-      ├─ api/config.jsx    # axios instance (baseURL http://localhost:3000/)
-      ├─ components/       # Nav, ProductTemplate, LoadingProduct
-      ├─ pages/            # Products, ProductDetails, Cart, CreateProduct,
-      │                    # Signin, Signup, Settings, About, PageNotFound
-      ├─ routes/           # Mainroutes (lazy), Auth & Unauth guards
-      ├─ store/            # store.jsx, reducers/ (slices), actions/ (thunks)
-      └─ utils/useInfinite.jsx   # paginated product loading hook
-```
+- **Catalogue:** products load six at a time with infinite scroll, using a paginated API.
+- **Accounts:** sign up, sign in, edit profile, delete account. Passwords are hashed with bcrypt.
+- **Cart:** saved in MongoDB for each user, so it is there on any device.
+- **Admin:** admins can create, edit and delete products. The server checks this on every request.
 
-## Getting started
+## Run it on your computer
 
-Requires Node.js 18+ (Node 20+ recommended) and npm.
+You need Node.js 20.19 or newer and a MongoDB database (a free MongoDB Atlas cluster works).
 
-### 1. Start the backend
+### 1. Backend
 
 ```bash
 cd backend
 npm install
-npx json-server db.json
 ```
 
-Runs on **http://localhost:3000** with two collections:
+Copy `.env.example` to `.env` and fill in the values. Then:
 
-- `GET/POST/PATCH/DELETE /products`
-- `GET/POST/PATCH/DELETE /users`
+```bash
+npm run seed   # adds 9 products and your admin account
+npm run dev    # http://localhost:5000
+```
 
-The frontend expects this exact port : It is hardcoded in `frontend/src/api/config.jsx`.
-
-### 2. Start the frontend
+### 2. Frontend
 
 In a second terminal:
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev    # http://localhost:5173
 ```
 
-Vite serves the app on **http://localhost:5173**.
+### Tests
 
-### Frontend scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the dev server with HMR |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Run ESLint |
-
-## Features
-
-**Catalogue** - Products load six at a time via infinite scroll (`useInfinite`), with skeleton placeholders while fetching. Product cards and route components are code-split with `React.lazy` + `Suspense`.
-
-**Authentication** - Sign up creates a user record; sign in matches email and password against `/users` and stores the result in `localStorage`. `App.jsx` restores that session on every mount. `Auth` and `Unauth` route wrappers redirect based on login state.
-
-**Cart** - The cart lives on the user record, so quantity changes are `PATCH`es to `/users/:id`. Totals are computed client-side from locale-formatted price strings.
-
-**Admin** - Users with `isAdmin: true` see a *Create Product* link and can create, update, and delete catalogue items.
-
-**Account** - Update profile details, log out, or delete the account from Settings.
-
-
-
-## Data shapes
-
-```jsonc
-// product
-{ "id": "1", "title": "…", "price": "1,43,990", "description": "…",
-  "category": "Smartphones", "image": "https://…" }
-
-// user
-{ "id": "nanoid", "username": "…", "email": "…", "password": "…",
-  "isAdmin": false, "cart": [{ "product": { /* product */ }, "quantity": 1 }] }
+```bash
+cd backend
+npm test
 ```
 
-Prices are stored as locale-formatted strings, not numbers the cart strips separators before summing.
+Tests use a temporary in-memory MongoDB, so your real data is safe. The first run downloads it and can take a few minutes.
 
-## Known limitations
+## Project structure
 
-This is a learning/demo project, not a production storefront:
+```
+backend/
+├─ server.js        # connects to MongoDB, then starts the API
+├─ app.js           # Express app: middleware and routes
+├─ config/          # database connection
+├─ models/          # User and Product (Mongoose schemas)
+├─ controllers/     # what each route does
+├─ routes/          # URL -> controller
+├─ middleware/      # login check, admin check, error handling
+├─ seed/            # starter data
+└─ tests/           # API tests
+frontend/src/
+├─ api/             # Axios setup, adds the JWT to requests
+├─ store/           # Redux slices and async actions
+├─ routes/          # lazy-loaded pages and route guards
+├─ pages/  components/  utils/
+```
 
-- Passwords are stored and compared in plain text, and credentials are sent as query parameters.
-- There is no real session or token auth state is just a `localStorage` copy of the user record, and admin rights are enforced only in the UI.
-- `json-server` is a mock API; anyone who can reach it can read and write all data.
-- The API base URL is hardcoded rather than read from an environment variable.
+## API
 
-## License
+All routes start with `/api`. Send the token as `Authorization: Bearer <token>`.
 
-No license specified.
+| Method | Route | Who | What it does |
+| --- | --- | --- | --- |
+| POST | `/auth/register` | Anyone | Create an account, returns `{ token, user }` |
+| POST | `/auth/login` | Anyone | Sign in, returns `{ token, user }` |
+| GET | `/auth/me` | User | Get the signed-in user |
+| PATCH | `/users/me` | User | Update username, email or password |
+| DELETE | `/users/me` | User | Delete own account |
+| GET | `/products?page=1&limit=6` | Anyone | One page of products |
+| GET | `/products/:id` | Anyone | One product |
+| POST | `/products` | Admin | Create a product |
+| PATCH | `/products/:id` | Admin | Edit a product |
+| DELETE | `/products/:id` | Admin | Delete a product |
+| GET | `/cart` | User | Get own cart |
+| POST | `/cart` | User | Add `{ productId }`, or add 1 more |
+| PATCH | `/cart/:productId` | User | Set `{ quantity }` (1 to 99) |
+| DELETE | `/cart/:productId` | User | Remove from cart |
+
+Errors are sent as `{ "message": "..." }`.
+
+## Not included yet
+
+- Checkout, payments and orders
+- Email verification and password reset
+- Rate limiting on sign in

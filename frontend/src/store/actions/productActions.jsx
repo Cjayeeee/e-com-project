@@ -1,44 +1,56 @@
-import axios from "../../api/config";
-import { loadproduct } from "../reducers/productSlice";
+import { toast } from "react-toastify";
+import axios, { getErrorMessage } from "../../api/config";
+import { lazyloadproduct, resetproducts } from "../reducers/productSlice";
 
-export const asyncloadproducts = () => async (dispatch, getState) => {
+const PAGE_SIZE = 6;
+
+export const asyncloadnextpage = () => async (dispatch, getState) => {
     try {
-        const limit = getState().productReducer.products.length;
-        const { data } = await axios.get(`/products?_limit=${limit}`);
-        dispatch(loadproduct(data));
-        console.log("Product Loaded!");
+        const { page } = getState().productReducer;
+        const { data } = await axios.get("/products", {
+            params: { page: page + 1, limit: PAGE_SIZE },
+        });
+        dispatch(lazyloadproduct(data));
     } catch (error) {
-        console.log(error);
+        toast.error(getErrorMessage(error));
     }
 };
 
-export const asynccreateproduct = (product) => async (dispatch, getState) => {
+// The actions below return true when they worked, so the page knows
+// if it should move on or stay and let the user try again.
+
+export const asynccreateproduct = (product) => async (dispatch) => {
     try {
         await axios.post("/products", product);
-        dispatch(asyncloadproducts());
-        console.log("Product Created!");
+        dispatch(resetproducts());
+        toast.success("Product created");
+        return true;
     } catch (error) {
-        console.log(error);
+        toast.error(getErrorMessage(error));
+        return false;
     }
 };
 
-export const asyncupdateproduct =
-    (id, product) => async (dispatch, getState) => {
-        try {
-            await axios.patch(`/products/${id}`, product);
-            dispatch(asyncloadproducts());
-            console.log("Product Updated!");
-        } catch (error) {
-            console.log(error);
-        }
-    };
-
-export const asyncdeleteproduct = (id) => async (dispatch, getState) => {
+export const asyncupdateproduct = (id, product) => async (dispatch) => {
     try {
-        await axios.delete("/products/" + id);
-        dispatch(asyncloadproducts());
-        console.log("Product Deleted!");
+        const { data } = await axios.patch(`/products/${id}`, product);
+        dispatch(resetproducts());
+        toast.success("Product updated");
+        return data;
     } catch (error) {
-        console.log(error);
+        toast.error(getErrorMessage(error));
+        return false;
+    }
+};
+
+export const asyncdeleteproduct = (id) => async (dispatch) => {
+    try {
+        await axios.delete(`/products/${id}`);
+        dispatch(resetproducts());
+        toast.success("Product deleted");
+        return true;
+    } catch (error) {
+        toast.error(getErrorMessage(error));
+        return false;
     }
 };

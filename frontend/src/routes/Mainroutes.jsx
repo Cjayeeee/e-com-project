@@ -56,7 +56,7 @@ const Mainroutes = () => {
             <Route
                 path="/create-product"
                 element={
-                    <Auth>
+                    <Auth adminOnly>
                         <CreateProduct />
                     </Auth>
                 }

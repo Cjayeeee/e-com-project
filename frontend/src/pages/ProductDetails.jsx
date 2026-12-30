@@ -1,20 +1,42 @@
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
+import axios, { getErrorMessage } from "../api/config";
 import {
     asyncdeleteproduct,
     asyncupdateproduct,
 } from "../store/actions/productActions";
+import { formatPrice } from "../utils/formatPrice";
+import useAddToCart from "../utils/useAddToCart";
+import PageNotFound from "./PageNotFound";
 
 const ProductDetails = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const { id } = useParams();
     const { user } = useSelector((state) => state.userReducer);
-    const { products } = useSelector((state) => state.productReducer);
-    const product = products.find((p) => p.id == id);
+    const { addToCart, adding } = useAddToCart();
+
+    // Get the product from the API, so this page also works after a refresh
+    // or from a shared link.
+    const [product, setProduct] = useState(null);
+    const [notFound, setNotFound] = useState(false);
+    useEffect(() => {
+        axios
+            .get(`/products/${id}`)
+            .then(({ data }) => setProduct(data))
+            .catch((error) => {
+                // 400 = not a valid id, 404 = no such product
+                if ([400, 404].includes(error.response?.status)) setNotFound(true);
+                else toast.error(getErrorMessage(error));
+            });
+    }, [id]);
+
     const { register, handleSubmit } = useForm({
-        defaultValues: {
+        // "values" fills the form again when the product arrives.
+        values: {
             image: product?.image,
             title: product?.title,
             price: product?.price,
@@ -23,13 +45,17 @@ const ProductDetails = () => {
         },
     });
 
-    const UpdateProductHandler = (updatedProduct) => {
-        dispatch(asyncupdateproduct(product.id, updatedProduct));
+    const UpdateProductHandler = async (updatedProduct) => {
+        const saved = await dispatch(asyncupdateproduct(id, updatedProduct));
+        if (saved) setProduct(saved);
     };
-    const DeleteHandler = () => {
-        dispatch(asyncdeleteproduct(id));
-        navigate("/");
+    const DeleteHandler = async () => {
+        if (!window.confirm("Delete this product?")) return;
+        if (await dispatch(asyncdeleteproduct(id))) navigate("/");
     };
+
+    if (notFound) return <PageNotFound />;
+    if (!product) return null;
 
     return (
         <div className="w-full">
@@ -56,7 +82,7 @@ const ProductDetails = () => {
                     </h1>
 
                     <p className="mt-3 text-display-lg tabular-nums text-ink">
-                        ₹ {product?.price}
+                        ₹ {formatPrice(product.price)}
                     </p>
 
                     <div className="my-6 h-px w-full bg-hairline" />
@@ -66,7 +92,11 @@ const ProductDetails = () => {
                     </p>
 
                     <div className="mt-8 flex flex-wrap items-center gap-3">
-                        <button className="v-btn v-btn-lg v-btn-primary">
+                        <button
+                            onClick={() => addToCart(product.id)}
+                            disabled={adding}
+                            className="v-btn v-btn-lg v-btn-primary"
+                        >
                             Add to cart
                         </button>
                         <span className="v-badge">
@@ -128,7 +158,9 @@ const ProductDetails = () => {
                                 id="edit-price"
                                 {...register("price")}
                                 className="v-input"
-                                type="text"
+                                type="number"
+                                min="0"
+                                step="any"
                                 placeholder="0.00"
                             />
                         </div>

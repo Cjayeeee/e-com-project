@@ -1,0 +1,65 @@
+[
+    {
+        "title": "Apple iPhone 17 Pro Max",
+        "price": 143990,
+        "description": "Apple iPhone 17 Pro Max 256 GB: 17.42 cm (6.9″) Display with Promotion, A19 Pro Chip, Best Battery Life in Any iPhone Ever, Pro Fusion Camera System, Center Stage Front Camera; Cosmic Orange",
+        "category": "Smartphones",
+        "image": "https://m.media-amazon.com/images/I/71MXmswILHL._SL1500_.jpg"
+    },
+    {
+        "title": "Samsung 34\" Monitor",
+        "price": 28499,
+        "description": "Samsung 34\"(86.42cm) Odyssey G5 Curved Gaming Monitor|WQHD 3440 x 1440|1000R|165Hz|1ms|21:9|Wall Mountable|FreeSync Premium|Ports-DP, HDMI, Headphone|DP Cable|Eye-Saver|LC34G55TWWWXXL|Black",
+        "category": "Computer Accessory",
+        "image": "https://m.media-amazon.com/images/I/71it2biogSS._SL1500_.jpg"
+    },
+    {
+        "title": "HP 15 Smartchoice",
+        "price": 80990,
+        "description": "HP 15 Smartchoice, Intel Core Ultra 5 125H 12 TOPS, 24GB DDR5 (Upgradeable) 1TB SSD,Anti-Glare, FHD, 15''/39.6cm,Win11, M365*Office24, Silver, 1.65kg, FD1458TU, FHD Camera w/Shutter, Backlit AI Laptop",
+        "category": "Computers & Accessories",
+        "image": "https://m.media-amazon.com/images/I/71-mQ4c9a4L._SL1500_.jpg"
+    },
+    {
+        "title": "OnePlus Nord Buds",
+        "price": 3999,
+        "description": "OnePlus Nord Buds 4 Pro E518A Raven Black in",
+        "category": "Headphones",
+        "image": "https://m.media-amazon.com/images/I/51jcu7LAPRL._SL1500_.jpg"
+    },
+    {
+        "title": "Lenovo Tab Plus",
+        "price": 33999,
+        "description": "Lenovo Tab Plus Gen 2 with JBL 9-Unit Speaker System | WiFi only | 12.1\" 2.5K Display, 800nits Peak Brightness |8GB RAM + 128GB ROM (Expandable Upto 2TB)| MediaTek Dimensity 7400| 10200mAh | White",
+        "category": "Computers & Accessories",
+        "image": "https://m.media-amazon.com/images/I/71OZZ8RzQQL._SL1500_.jpg"
+    },
+    {
+        "title": "Fujifilm X-M5",
+        "price": 88000,
+        "description": "Fujifilm X-M5 26.1MP APS-C X-Trans CMOS 4 with 15-45 f/3.5-5.6 Lens|Retro Style mirrorless Compact Travel Camera|6.2k vlogging|High Speed Recording FHD 240fps|Advance AF for Street/Lifestyle - Silver",
+        "category": "Digital Cameras",
+        "image": "https://m.media-amazon.com/images/I/71g-a2u+--L._SL1500_.jpg"
+    },
+    {
+        "title": "Sony HT-S20R",
+        "price": 14989,
+        "description": "Sony HT-S20R Real 5.1ch Dolby Digital Soundbar for TV with subwoofer and Compact Rear Speakers, 5.1ch Home Theatre System (400W,Bluetooth & USB Connectivity, HDMI & Optical connectivity)",
+        "category": "Speakers",
+        "image": "https://m.media-amazon.com/images/I/71h7fLNEQPL._SL1500_.jpg"
+    },
+    {
+        "title": "Canon PIXMA MegaTank",
+        "price": 12999,
+        "description": "Canon PIXMA MegaTank G3000 All in One WiFi Ink Tank Colour Printer with Scanner for Home, Upto 6000 Black and 7000 Colour Prints with 2 Additional Black Ink Bottles\n",
+        "category": "Printers",
+        "image": "https://m.media-amazon.com/images/I/510un0jZqPL._SL1500_.jpg"
+    },
+    {
+        "title": "SANDISK Desk Drive",
+        "price": 59999,
+        "description": "Up to 8TB* capacity for your photo and video collection, music library, and important documents.\nAccess your content faster, now up to 4x faster than a desktop HDD, with read speeds up to 1000MB/s\nQuickly back up your files with SSD speeds using Apple Time Machine, or make backups automatic with the downloadable Acronis True Image for Western Digital backup software\nGet up and running quickly and easily on Windows or Mac out of the box with exFAT formatting, using the USB Type-C cable\nEnjoy the peace of mind of a 3-year limited warranty from SanDisk, a trusted brand that supports your backup and storage needs",
+        "category": "External Solid State Drives",
+        "image": "https://m.media-amazon.com/images/I/61bgG0PT4qL._SL1500_.jpg"
+    }
+]

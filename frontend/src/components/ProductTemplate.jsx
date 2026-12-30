@@ -1,23 +1,9 @@
-import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { asyncupdateuser } from "../store/actions/userActions";
+import { formatPrice } from "../utils/formatPrice";
+import useAddToCart from "../utils/useAddToCart";
 
 const ProductTemplate = ({ p }) => {
-    const dispatch = useDispatch();
-    const { user } = useSelector((state) => state.userReducer);
-    const AddtoCartHandler = () => {
-        const copyUser = { ...user, cart: [...user.cart] };
-        const index = user.cart.findIndex((ci) => ci.product.id == p.id);
-        if (index == -1) {
-            copyUser.cart.push({ product: p, quantity: 1 });
-        } else {
-            copyUser.cart[index] = {
-                ...copyUser.cart[index],
-                quantity: copyUser.cart[index].quantity + 1,
-            };
-        }
-        dispatch(asyncupdateuser(user.id, copyUser));
-    };
+    const { addToCart, adding } = useAddToCart();
 
     return (
         <article
@@ -51,7 +37,7 @@ const ProductTemplate = ({ p }) => {
                 </p>
 
                 <p className="mt-auto pt-3 text-display-sm text-ink">
-                    ₹ {p.price}
+                    ₹ {formatPrice(p.price)}
                 </p>
             </div>
 
@@ -63,7 +49,8 @@ const ProductTemplate = ({ p }) => {
                     More Info
                 </Link>
                 <button
-                    onClick={AddtoCartHandler}
+                    onClick={() => addToCart(p.id)}
+                    disabled={adding}
                     className="v-btn v-btn-sm v-btn-primary"
                 >
                     Add to cart

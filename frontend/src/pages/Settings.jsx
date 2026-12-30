@@ -8,23 +8,25 @@ import {
 const Settings = () => {
     const { user } = useSelector((state) => state.userReducer);
     const dispatch = useDispatch();
-    const { register, handleSubmit } = useForm({
+    const { register, handleSubmit, resetField } = useForm({
         defaultValues: {
             username: user?.username,
             email: user?.email,
-            password: user?.password,
+            password: "",
         },
     });
 
-    const UpdateHandler = (updateduser) => {
-        dispatch(asyncupdateuser(user?.id, updateduser));
+    const UpdateHandler = async (updateduser) => {
+        if (await dispatch(asyncupdateuser(updateduser))) resetField("password");
     };
 
     const DeleteHandler = () => {
-        dispatch(asyncdeleteuser(user.id));
+        if (window.confirm("Delete your account? This cannot be undone.")) {
+            dispatch(asyncdeleteuser());
+        }
     };
 
-    const LogoutHandler = (user) => {
+    const LogoutHandler = () => {
         dispatch(asynclogoutuser());
     };
     return (
@@ -77,14 +79,15 @@ const Settings = () => {
 
                     <div>
                         <label className="v-label" htmlFor="settings-password">
-                            Password
+                            New password
                         </label>
                         <input
                             id="settings-password"
                             {...register("password")}
                             className="v-input"
                             type="password"
-                            placeholder="********"
+                            placeholder="Leave empty to keep your current one"
+                            autoComplete="new-password"
                         />
                     </div>
                 </div>

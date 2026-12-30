@@ -1,6 +1,5 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { nanoid } from "nanoid";
 import { useDispatch } from "react-redux";
 import { asynccreateproduct } from "../store/actions/productActions";
 const CreateProduct = () => {
@@ -8,10 +7,8 @@ const CreateProduct = () => {
     const navigate = useNavigate();
     const { register, handleSubmit } = useForm();
 
-    const CreateProductHandler = (product) => {
-        product.id = nanoid();
-        dispatch(asynccreateproduct(product));
-        navigate("/");
+    const CreateProductHandler = async (product) => {
+        if (await dispatch(asynccreateproduct(product))) navigate("/");
     };
     return (
         <div className="mx-auto w-full max-w-2xl">
@@ -64,7 +61,9 @@ const CreateProduct = () => {
                             id="create-price"
                             {...register("price")}
                             className="v-input"
-                            type="text"
+                            type="number"
+                            min="0"
+                            step="any"
                             placeholder="0.00"
                         />
                     </div>
